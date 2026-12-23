@@ -1,12 +1,14 @@
 package com.yupohsuan.batteryexchangesystem.model;
 
+import com.yupohsuan.batteryexchangesystem.constant.ExchangeStatus;
+
 import java.util.Date;
 
 public class ExchangeRequest {
     private Integer exchangeRequestId;
     private String sendersPhone;
     private String receiversPhone;
-    private String status;
+    private ExchangeStatus status;
     private Date createdDate;
     private Date lastModifiedDate;
 
@@ -26,11 +28,11 @@ public class ExchangeRequest {
         this.receiversPhone = receiversPhone;
     }
 
-    public String getStatus() {
+    public ExchangeStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(ExchangeStatus status) {
         this.status = status;
     }
 

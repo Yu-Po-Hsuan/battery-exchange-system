@@ -3,6 +3,7 @@ package com.yupohsuan.batteryexchangesystem.controller;
 import com.yupohsuan.batteryexchangesystem.dto.ExchangeRequestCreateRequest;
 import com.yupohsuan.batteryexchangesystem.model.ExchangeRequest;
 import com.yupohsuan.batteryexchangesystem.service.ExchangeRequestService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,7 +33,7 @@ public class ExchangeRequestController {
     }
 
     @PostMapping("/exchange-requests")
-    public ResponseEntity<ExchangeRequest> createExchangeRequest(@RequestBody ExchangeRequestCreateRequest exchangeRequestCreateRequest) {
+    public ResponseEntity<ExchangeRequest> createExchangeRequest(@RequestBody @Valid ExchangeRequestCreateRequest exchangeRequestCreateRequest) {
         Integer exchangeRequestId = exchangeRequestService.createExchangeRequest(exchangeRequestCreateRequest);
 
         ExchangeRequest exchangeRequest = exchangeRequestService.getExchangeRequestById(exchangeRequestId);
@@ -41,7 +42,7 @@ public class ExchangeRequestController {
     }
 
     @PutMapping("/exchange-requests")
-    public ResponseEntity<?> updateStatus(@RequestBody ExchangeRequestCreateRequest statusChange) {
+    public ResponseEntity<?> updateStatus(@RequestBody @Valid ExchangeRequestCreateRequest statusChange) {
         exchangeRequestService.updateStatus(statusChange);
         return ResponseEntity.status(HttpStatus.OK).build();
     }

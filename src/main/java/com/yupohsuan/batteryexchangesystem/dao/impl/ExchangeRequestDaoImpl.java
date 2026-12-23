@@ -103,7 +103,7 @@ public class ExchangeRequestDaoImpl implements ExchangeRequestDao {
                 "WHERE senders_phone = :sendersPhone AND receivers_phone = :receiversPhone;";
 
         Map<String, Object> map = new HashMap<>();
-        map.put("status", statusChange.getStatus());
+        map.put("status", statusChange.getStatus().name());
         map.put("sendersPhone", statusChange.getSendersPhone());
         map.put("receiversPhone", statusChange.getReceiversPhone());
 

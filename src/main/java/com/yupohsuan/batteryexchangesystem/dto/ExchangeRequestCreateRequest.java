@@ -1,9 +1,18 @@
 package com.yupohsuan.batteryexchangesystem.dto;
 
+import com.yupohsuan.batteryexchangesystem.constant.ExchangeStatus;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+
 public class ExchangeRequestCreateRequest {
+    @Pattern(regexp = "^09\\d{8}$", message = "手機號碼格式錯誤")
     private String sendersPhone;
+
+    @Pattern(regexp = "^09\\d{8}$", message = "手機號碼格式錯誤")
     private String receiversPhone;
-    private String status;
+
+    @NotNull
+    private ExchangeStatus status;
 
     public String getSendersPhone() {
         return sendersPhone;
@@ -21,11 +30,11 @@ public class ExchangeRequestCreateRequest {
         this.receiversPhone = receiversPhone;
     }
 
-    public String getStatus() {
+    public ExchangeStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(ExchangeStatus status) {
         this.status = status;
     }
 }
